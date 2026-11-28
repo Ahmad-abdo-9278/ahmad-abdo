@@ -101,8 +101,10 @@ document.getElementById('language').addEventListener('click',()=>{lang=lang==='e
   .editor,.editor-toggle,#editToggle{display:none!important}
   .project-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
   .project-visual.has-cover:before{z-index:2}.project-chip,.project-index{z-index:3}.project-visual.has-cover .visual-word{display:none}
+  svg.logo-mark{width:min(48%,290px)!important;height:auto!important;max-height:62%}
   body.motion-off *,body.motion-off *:before,body.motion-off *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   body.motion-off .reveal{opacity:1;transform:none}
+  @media(max-width:760px){svg.logo-mark{width:min(45%,250px)!important;max-height:58%}}
 </style>
 <script id="managed-fallback" type="application/json">{
   "identity": {
@@ -204,7 +206,18 @@ document.getElementById('language').addEventListener('click',()=>{lang=lang==='e
     const dynamic=document.getElementById('managed-theme')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'managed-theme'}));
     dynamic.textContent=`.wrap{width:min(var(--content-width,1200px),calc(100% - 64px))}section.content{padding:var(--section-space,112px) 0}.glass-card,.contact-card{backdrop-filter:blur(var(--glass-blur,18px))}@keyframes cms-cardfloat{0%,100%{translate:0 0}50%{translate:0 calc(0px - var(--float-distance,11px))}}.glass-card{animation-name:cms-cardfloat}@keyframes logo-bob{0%,100%{translate:var(--repel-x,0px) calc(var(--repel-y,0px) + var(--float-distance,11px) / 2)}50%{translate:var(--repel-x,0px) calc(var(--repel-y,0px) - var(--float-distance,11px))}}.logo-mark{animation-duration:var(--float-duration,5.6s)}`;
     const logo=id.logo;
-    if(logo){document.querySelectorAll('.logo-mark,.bg-logo').forEach(old=>{if(old.tagName.toLowerCase()==='img'){old.src=logo;return}const image=document.createElement('img');image.src=logo;image.alt='';image.setAttribute('aria-hidden','true');image.className=old.className;image.id=old.id;old.replaceWith(image)})}
+    if(logo){
+      const bg=document.querySelector('.bg-logo');if(bg)bg.src=logo;
+      const mark=document.querySelector('svg.logo-mark');
+      if(mark)fetch(logo,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('logo unavailable');return r.text()}).then(source=>{
+        const parsed=new DOMParser().parseFromString(source,'image/svg+xml'),incoming=parsed.documentElement;
+        if(incoming.localName!=='svg'||parsed.querySelector('parsererror'))return;
+        incoming.querySelectorAll('script,foreignObject').forEach(n=>n.remove());
+        incoming.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{if(/^on/i.test(a.name))n.removeAttribute(a.name)}));
+        const viewBox=incoming.getAttribute('viewBox');if(viewBox)mark.setAttribute('viewBox',viewBox);
+        mark.replaceChildren(...[...incoming.childNodes].map(n=>document.importNode(n,true)));
+      }).catch(()=>{});
+    }
     document.querySelectorAll('.logo').forEach(el=>{const parts=String(id.name||'Ahmad Abdo').trim().split(/\s+/),first=parts.shift()||'',rest=parts.join(' ');el.innerHTML=`${safe(first)}${rest?`<span>${safe(rest)}</span>`:''}®`});
     document.querySelectorAll('.available').forEach(el=>{el.innerHTML=`<i class="pulse"></i> ${safe(pick(id.availability,lang))}`});
     const nav=data.navigation||{};
