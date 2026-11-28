@@ -1,0 +1,149 @@
+media:
+  input: media/images
+  output: /media/images
+content:
+  - name: site
+    label: Site content & design
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: identity
+        label: Brand, logo & contact
+        type: object
+        fields:
+          - { name: name, label: Your name, type: string }
+          - { name: logo, label: Logo, type: image }
+          - { name: email, label: Email, type: string }
+          - name: availability
+            label: Availability status
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: socials
+            label: Social links
+            type: object
+            list: { collapsible: true }
+            fields:
+              - { name: label, label: Platform, type: string }
+              - { name: url, label: Link, type: string }
+      - name: theme
+        label: Colors, typography & layout
+        type: object
+        fields:
+          - { name: background, label: Background color (hex), type: string }
+          - { name: panel, label: Surface color (hex), type: string }
+          - { name: text, label: Main text color (hex), type: string }
+          - { name: muted, label: Secondary text color (hex), type: string }
+          - { name: accent, label: Main accent color (hex), type: string }
+          - { name: accentSecondary, label: Secondary accent (hex), type: string }
+          - { name: font, label: Font family, type: string }
+          - { name: contentWidth, label: Content width (px), type: number }
+          - { name: sectionSpacing, label: Section spacing (px), type: number }
+          - { name: glassStrength, label: Glass blur (px), type: number }
+      - name: motion
+        label: Motion & effects
+        type: object
+        fields:
+          - { name: enabled, label: Enable motion, type: boolean }
+          - { name: floatSpeed, label: Float duration (seconds), type: number }
+          - { name: floatDistance, label: Float distance (px), type: number }
+          - { name: cursorGlow, label: Cursor glow, type: boolean }
+          - { name: customCursor, label: A-shaped cursor, type: boolean }
+      - name: navigation
+        label: Navigation labels
+        type: object
+        fields:
+          - name: work
+            label: Work
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: about
+            label: About
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: services
+            label: Services
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: contact
+            label: Contact button
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+      - name: hero
+        label: Homepage introduction
+        type: object
+        fields:
+          - { name: eyebrow, label: Location / tagline, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - { name: title, label: Main headline, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - { name: description, label: Introduction, type: object, fields: [{ name: en, label: English, type: text }, { name: ar, label: Arabic, type: text }] }
+          - { name: primaryButton, label: Main button, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - { name: secondaryButton, label: Secondary button, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - { name: focus, label: Focus, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - { name: approach, label: Approach, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - { name: status, label: Work status, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+      - name: work
+        label: Projects
+        type: object
+        fields:
+          - { name: eyebrow, label: Section label, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - { name: title, label: Section title, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - { name: note, label: Small caption, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - name: projects
+            label: Project cards
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title.en}" } }
+            fields:
+              - { name: enabled, label: Show this project, type: boolean }
+              - { name: title, label: Title in both languages, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+              - { name: type, label: Project details, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+              - { name: category, label: Category, type: string }
+              - { name: year, label: Year, type: string }
+              - { name: cover, label: Cover image path, type: image }
+              - { name: url, label: Project or video link, type: string }
+              - { name: featured, label: Featured, type: boolean }
+      - name: about
+        label: About section
+        type: object
+        fields:
+          - { name: eyebrow, label: Section label, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - { name: text, label: About text, type: object, fields: [{ name: en, label: English, type: text }, { name: ar, label: Arabic, type: text }] }
+      - name: services
+        label: Services section
+        type: object
+        fields:
+          - { name: eyebrow, label: Section label, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - { name: title, label: Section title, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - name: items
+            label: Services
+            type: object
+            list: { collapsible: true }
+            fields:
+              - { name: title, label: Name, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+              - { name: description, label: Description, type: object, fields: [{ name: en, label: English, type: text }, { name: ar, label: Arabic, type: text }] }
+      - name: contact
+        label: Contact section
+        type: object
+        fields:
+          - { name: eyebrow, label: Section label, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - { name: title, label: Title, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+          - { name: description, label: Description, type: object, fields: [{ name: en, label: English, type: text }, { name: ar, label: Arabic, type: text }] }
+          - { name: button, label: Button text, type: object, fields: [{ name: en, label: English, type: string }, { name: ar, label: Arabic, type: string }] }
+      - name: sections
+        label: Page sections
+        type: object
+        fields:
+          - { name: work, label: Show projects, type: boolean }
+          - { name: about, label: Show about, type: boolean }
+          - { name: services, label: Show services, type: boolean }
+          - { name: contact, label: Show contact, type: boolean }
+          - { name: order, label: Section order (comma-separated), type: string }

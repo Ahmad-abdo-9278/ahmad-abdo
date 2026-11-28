@@ -1,0 +1,79 @@
+{
+  "identity": {
+    "name": "Ahmad Abdo",
+    "logo": "/media/images/logo-abdo.svg",
+    "email": "hello@ahmadabdo.design",
+    "availability": { "en": "Available for projects", "ar": "متاح لمشاريع جديدة" },
+    "socials": [
+      { "label": "Instagram", "url": "https://instagram.com/" },
+      { "label": "Behance", "url": "https://behance.net/" },
+      { "label": "LinkedIn", "url": "https://linkedin.com/" }
+    ]
+  },
+  "theme": {
+    "background": "#050506",
+    "panel": "#0c0c0f",
+    "text": "#f4f2f6",
+    "muted": "#92909a",
+    "accent": "#9d7bff",
+    "accentSecondary": "#9ae9eb",
+    "font": "Manrope, Arial, sans-serif",
+    "contentWidth": 1200,
+    "sectionSpacing": 112,
+    "glassStrength": 18
+  },
+  "motion": {
+    "enabled": true,
+    "floatSpeed": 5.6,
+    "floatDistance": 11,
+    "cursorGlow": true,
+    "customCursor": true
+  },
+  "navigation": {
+    "work": { "en": "Work", "ar": "الأعمال" },
+    "about": { "en": "About", "ar": "عنّي" },
+    "services": { "en": "Services", "ar": "الخدمات" },
+    "contact": { "en": "Let's talk ↗", "ar": "لنتحدث ↗" }
+  },
+  "hero": {
+    "eyebrow": { "en": "Independent creative practice / Cairo", "ar": "ممارسة إبداعية مستقلة / القاهرة" },
+    "title": { "en": "Motion with feeling.", "ar": "موشن يحكي شعورًا." },
+    "description": { "en": "I'm Ahmad Abdo — a motion designer shaping ideas into vivid visual stories, kinetic identities, and digital experiences.", "ar": "أنا أحمد عبده — مصمم موشن أحوّل الأفكار إلى حكايات بصرية وهويات متحركة وتجارب رقمية." },
+    "primaryButton": { "en": "Explore the work", "ar": "استكشف الأعمال" },
+    "secondaryButton": { "en": "Get to know me", "ar": "تعرّف عليّ" },
+    "focus": { "en": "Motion · 3D · Design", "ar": "موشن · 3D · تصميم" },
+    "approach": { "en": "Curious by nature", "ar": "فضولي بطبعي" },
+    "status": { "en": "Open for select work", "ar": "متاح لمشاريع مختارة" }
+  },
+  "work": {
+    "eyebrow": { "en": "01 / Selected work", "ar": "٠١ / أعمال مختارة" },
+    "title": { "en": "A world in every frame.", "ar": "عالم كامل في كل فريم." },
+    "note": { "en": "PORTFOLIO — 2026", "ar": "بورتفوليو — ٢٠٢٦" },
+    "projects": [
+      { "enabled": true, "title": { "en": "Solar Bloom — Material study", "ar": "سولار بلوم — دراسة خامات" }, "type": { "en": "3D motion · Lighting · Materials", "ar": "موشن 3D · إضاءة · خامات" }, "category": "3D", "year": "2026", "cover": "", "url": "", "featured": true },
+      { "enabled": true, "title": { "en": "Afterglow — Kinetic title sequence", "ar": "أفترجلو — تتر حركي" }, "type": { "en": "Motion design · Typography", "ar": "تصميم موشن · تايبوغرافي" }, "category": "Motion", "year": "2026", "cover": "", "url": "", "featured": true },
+      { "enabled": true, "title": { "en": "Forma — A study in soft geometry", "ar": "فورما — دراسة الأشكال الناعمة" }, "type": { "en": "3D design · Art direction", "ar": "تصميم 3D · توجه فني" }, "category": "3D", "year": "2026", "cover": "", "url": "", "featured": true },
+      { "enabled": true, "title": { "en": "Solace — A quiet signal", "ar": "سولاس — إشارة هادئة" }, "type": { "en": "Identity · Motion system", "ar": "هوية · نظام حركي" }, "category": "Identity", "year": "2026", "cover": "", "url": "", "featured": true }
+    ]
+  },
+  "about": {
+    "eyebrow": { "en": "02 / The person behind the pixels", "ar": "٠٢ / الشخص خلف البكسلات" },
+    "text": { "en": "I make things move with purpose, personality, and a touch of the unexpected. From the first rough sketch to the final polished frame.", "ar": "أصنع حركة لها هدف وشخصية ولمسة غير متوقعة. من أول اسكتش إلى آخر فريم متقن." }
+  },
+  "services": {
+    "eyebrow": { "en": "03 / What I can do", "ar": "٠٣ / ما أقدمه" },
+    "title": { "en": "Made to move.", "ar": "مصمم ليتحرك." },
+    "items": [
+      { "title": { "en": "Motion graphics", "ar": "موشن جرافيك" }, "description": { "en": "Expressive animation for stories, campaigns, products, and brands.", "ar": "تحريك معبّر للحكايات والحملات والمنتجات والعلامات التجارية." } },
+      { "title": { "en": "3D & art direction", "ar": "ثلاثي الأبعاد وتوجه فني" }, "description": { "en": "Rich materials, considered lighting, and worlds worth stepping into.", "ar": "خامات غنية وإضاءة مدروسة وعوالم تستحق الاستكشاف." } },
+      { "title": { "en": "Visual systems", "ar": "أنظمة بصرية" }, "description": { "en": "Distinctive visual languages that feel alive across every touchpoint.", "ar": "لغة بصرية مميزة تنبض بالحياة في كل نقطة تواصل." } }
+    ]
+  },
+  "contact": {
+    "eyebrow": { "en": "04 / Have something good in mind?", "ar": "٠٤ / عندك فكرة حلوة؟" },
+    "title": { "en": "Let's make it move.", "ar": "خلّينا نخليها تتحرك." },
+    "description": { "en": "Have an idea that needs a little motion? Tell me what you're imagining, and let's make it real.", "ar": "عندك فكرة محتاجة حركة؟ احكي لي عنها ونحوّلها لشيء حقيقي." },
+    "button": { "en": "Start a conversation", "ar": "ابدأ محادثة" }
+  },
+  "sections": { "work": true, "about": true, "services": true, "contact": true, "order": "work,about,services,contact" }
+}
